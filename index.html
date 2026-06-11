@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visitor Info</title>
+
+<style>
+body{
+    background:#0d1117;
+    color:#c9d1d9;
+    font-family:Consolas,Monaco,monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+
+.card{
+    width:700px;
+    max-width:95%;
+    background:#161b22;
+    border:1px solid #30363d;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.title{
+    color:#58a6ff;
+    font-size:24px;
+    margin-bottom:20px;
+    border-bottom:1px solid #30363d;
+    padding-bottom:10px;
+}
+
+.row{
+    display:flex;
+    margin:8px 0;
+}
+
+.label{
+    width:180px;
+    color:#8b949e;
+}
+
+.value{
+    flex:1;
+    word-break:break-all;
+}
+
+.footer{
+    margin-top:20px;
+    color:#6e7681;
+    font-size:13px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">
+Visitor Information
+</div>
+
+<div class="row">
+<div class="label">IP Address</div>
+<div class="value" id="ip">Loading...</div>
+</div>
+
+<div class="row">
+<div class="label">Country</div>
+<div class="value" id="country">Loading...</div>
+</div>
+
+<div class="row">
+<div class="label">City</div>
+<div class="value" id="city">Loading...</div>
+</div>
+
+<div class="row">
+<div class="label">ASN</div>
+<div class="value" id="asn">Loading...</div>
+</div>
+
+<div class="row">
+<div class="label">ISP</div>
+<div class="value" id="isp">Loading...</div>
+</div>
+
+<div class="row">
+<div class="label">Browser</div>
+<div class="value" id="browser"></div>
+</div>
+
+<div class="row">
+<div class="label">Operating System</div>
+<div class="value" id="os"></div>
+</div>
+
+<div class="row">
+<div class="label">Timezone</div>
+<div class="value" id="timezone"></div>
+</div>
+
+<div class="row">
+<div class="label">Resolution</div>
+<div class="value" id="resolution"></div>
+</div>
+
+<div class="row">
+<div class="label">Local Time</div>
+<div class="value" id="time"></div>
+</div>
+
+<div class="footer">
+NodeSeek Style Visitor Card
+</div>
+
+</div>
+
+<script>
+
+fetch("https://ipapi.co/json/")
+.then(r => r.json())
+.then(data => {
+
+document.getElementById("ip").innerText =
+data.ip || "Unknown";
+
+document.getElementById("country").innerText =
+`${data.country_name || ""}`;
+
+document.getElementById("city").innerText =
+`${data.city || ""}`;
+
+document.getElementById("asn").innerText =
+data.asn || "Unknown";
+
+document.getElementById("isp").innerText =
+data.org || "Unknown";
+
+});
+
+document.getElementById("browser").innerText =
+navigator.userAgent;
+
+document.getElementById("os").innerText =
+navigator.platform;
+
+document.getElementById("timezone").innerText =
+Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+document.getElementById("resolution").innerText =
+screen.width + " × " + screen.height;
+
+function updateTime(){
+    document.getElementById("time").innerText =
+    new Date().toLocaleString();
+}
+
+updateTime();
+setInterval(updateTime,1000);
+
+</script>
+
+</body>
+</html>
